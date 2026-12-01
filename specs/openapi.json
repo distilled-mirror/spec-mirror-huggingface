@@ -4797,7 +4797,8 @@
                     "mistral",
                     "moonshotai",
                     "reka",
-                    "tencent"
+                    "tencent",
+                    "other-openrouter-providers"
                   ]
                 },
                 "additionalProperties": {
@@ -24136,7 +24137,7 @@
             "name": "startDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-01T00:00:00.000Z",
+              "default": "2026-12-01T00:00:00.000Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24147,7 +24148,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-27T17:15:04.103Z",
+              "default": "2026-12-01T11:01:17.909Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24241,7 +24242,7 @@
             "name": "startDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-01T00:00:00.000Z",
+              "default": "2026-12-01T00:00:00.000Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24252,7 +24253,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-27T17:15:04.104Z",
+              "default": "2026-12-01T11:01:17.909Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24368,7 +24369,7 @@
             "name": "startDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-01T00:00:00.000Z",
+              "default": "2026-12-01T00:00:00.000Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24379,7 +24380,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-27T17:15:04.105Z",
+              "default": "2026-12-01T11:01:17.910Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24815,7 +24816,7 @@
             "name": "startDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-01T00:00:00.000Z",
+              "default": "2026-12-01T00:00:00.000Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24826,7 +24827,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-11-27T17:15:04.104Z",
+              "default": "2026-12-01T11:01:17.909Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -98189,57 +98190,6 @@
       }
     },
     "/api/partners/{provider}/models": {
-      "get": {
-        "description": "List the model mappings of an inference provider.",
-        "summary": "List provider mappings",
-        "tags": [
-          "inference-providers"
-        ],
-        "parameters": [
-          {
-            "name": "provider",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "baseten",
-                "cohere",
-                "cerebras",
-                "deepinfra",
-                "fal-ai",
-                "featherless-ai",
-                "fireworks-ai",
-                "groq",
-                "hf-inference",
-                "novita",
-                "nscale",
-                "openrouter",
-                "ovhcloud",
-                "publicai",
-                "replicate",
-                "scaleway",
-                "together",
-                "wavespeed",
-                "zai-org"
-              ]
-            }
-          },
-          {
-            "name": "status",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "live",
-                "staging",
-                "error"
-              ]
-            },
-            "required": false
-          }
-        ]
-      },
       "post": {
         "description": "Register a model mapping for your inference provider. Requires a write token of the provider organization.",
         "summary": "Create provider mapping",
@@ -98463,25 +98413,12 @@
             "schema": {
               "type": "string",
               "enum": [
-                "baseten",
-                "cohere",
-                "cerebras",
-                "deepinfra",
-                "fal-ai",
-                "featherless-ai",
-                "fireworks-ai",
-                "groq",
-                "hf-inference",
-                "novita",
-                "nscale",
                 "openrouter",
-                "ovhcloud",
-                "publicai",
+                "deepinfra",
+                "hf-inference",
+                "fal-ai",
                 "replicate",
-                "scaleway",
-                "together",
-                "wavespeed",
-                "zai-org"
+                "wavespeed"
               ]
             }
           }
@@ -98526,25 +98463,12 @@
             "schema": {
               "type": "string",
               "enum": [
-                "baseten",
-                "cohere",
-                "cerebras",
-                "deepinfra",
-                "fal-ai",
-                "featherless-ai",
-                "fireworks-ai",
-                "groq",
-                "hf-inference",
-                "novita",
-                "nscale",
                 "openrouter",
-                "ovhcloud",
-                "publicai",
+                "deepinfra",
+                "hf-inference",
+                "fal-ai",
                 "replicate",
-                "scaleway",
-                "together",
-                "wavespeed",
-                "zai-org"
+                "wavespeed"
               ]
             }
           },
