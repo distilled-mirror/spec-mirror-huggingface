@@ -85,6 +85,9 @@
           "timeout": {
             "type": "number"
           },
+          "pendingTimeout": {
+            "type": "number"
+          },
           "environment": {
             "type": "object",
             "propertyNames": {
@@ -1380,8 +1383,8 @@
     },
     "/api/settings/mcp": {
       "get": {
-        "description": "Get the MCP tools for the current user",
-        "summary": "Get MCP tools",
+        "description": "Get the enabled experimental MCP features and Space tools for the current user",
+        "summary": "Get MCP settings",
         "tags": [
           "users"
         ],
@@ -1393,7 +1396,7 @@
                   "$schema": "https://json-schema.org/draft/2020-12/schema",
                   "type": "object",
                   "properties": {
-                    "builtInTools": {
+                    "experimental": {
                       "type": "array",
                       "items": {
                         "type": "string"
@@ -1428,14 +1431,103 @@
                     }
                   },
                   "required": [
-                    "builtInTools",
+                    "experimental",
                     "spaceTools"
                   ],
                   "additionalProperties": false
                 }
               }
             },
-            "description": "The MCP tools for the current user"
+            "description": "The MCP settings for the current user"
+          }
+        }
+      },
+      "put": {
+        "description": "Update the enabled experimental MCP features or Space tools for the current user",
+        "summary": "Update MCP settings",
+        "tags": [
+          "users"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "experimental": {
+                    "type": "array",
+                    "items": {
+                      "not": {}
+                    }
+                  },
+                  "spaceTools": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "_id": {
+                          "type": "string",
+                          "minLength": 24,
+                          "maxLength": 24,
+                          "pattern": "^[0-9a-fA-F]{24}$"
+                        },
+                        "disabled": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "_id"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "experimental": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "spaceTools": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "_id": {
+                            "type": "string"
+                          },
+                          "disabled": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "_id"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "experimental",
+                    "spaceTools"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The updated MCP settings for the current user"
           }
         }
       }
@@ -1744,6 +1836,12 @@
                                   }
                                 ]
                               },
+                              "schedulingTimeoutSeconds": {
+                                "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                "type": "integer",
+                                "minimum": 5,
+                                "maximum": 86400
+                              },
                               "labels": {
                                 "type": "object",
                                 "propertyNames": {
@@ -1861,6 +1959,12 @@
                                     "type": "null"
                                   }
                                 ]
+                              },
+                              "schedulingTimeoutSeconds": {
+                                "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                "type": "integer",
+                                "minimum": 5,
+                                "maximum": 86400
                               },
                               "labels": {
                                 "type": "object",
@@ -2128,6 +2232,12 @@
                               }
                             ]
                           },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
+                          },
                           "attempts": {
                             "default": 1,
                             "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -2376,6 +2486,12 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
                           },
                           "attempts": {
                             "default": 1,
@@ -2673,6 +2789,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -2790,6 +2912,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -3029,6 +3157,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -3146,6 +3280,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -3429,6 +3569,12 @@
                               }
                             ]
                           },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
+                          },
                           "attempts": {
                             "default": 1,
                             "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -3677,6 +3823,12 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
                           },
                           "attempts": {
                             "default": 1,
@@ -3974,6 +4126,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -4091,6 +4249,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -4372,6 +4536,12 @@
                                     }
                                   ]
                                 },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
+                                },
                                 "labels": {
                                   "type": "object",
                                   "propertyNames": {
@@ -4489,6 +4659,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "schedulingTimeoutSeconds": {
+                                  "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                                  "type": "integer",
+                                  "minimum": 5,
+                                  "maximum": 86400
                                 },
                                 "labels": {
                                   "type": "object",
@@ -4792,6 +4968,7 @@
                     "nebius",
                     "parasail",
                     "primeintellect",
+                    "amazon-bedrock",
                     "deepseek",
                     "liquid",
                     "mistral",
@@ -5420,11 +5597,178 @@
             "position": "before"
           }
         ]
+      },
+      "post": {
+        "description": "Set whether members must use fine-grained tokens, whether those tokens need admin approval, and whether tokens must be scoped to specific repositories. Omitted `requiresApproval` and `requiresRepoScope` keep their current value. Both are stored as false when `enforceFineGrained` is false. Enabling approval marks existing fine-grained tokens that can access the org as pending.",
+        "summary": "Update token policy",
+        "tags": [
+          "orgs"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "enforceFineGrained": {
+                    "type": "boolean"
+                  },
+                  "requiresApproval": {
+                    "type": "boolean"
+                  },
+                  "requiresRepoScope": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enforceFineGrained"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "object",
+                  "properties": {
+                    "enforceFineGrained": {
+                      "type": "boolean"
+                    },
+                    "requiresApproval": {
+                      "type": "boolean"
+                    },
+                    "requiresRepoScope": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "enforceFineGrained",
+                    "requiresApproval",
+                    "requiresRepoScope"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "description": "The organization's token policy"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/tokens/{tokenId}/approve": {
+      "post": {
+        "description": "Approve a member token's access to the organization. The token must have a pending or denied authorization request. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.",
+        "summary": "Approve member token",
+        "tags": [
+          "orgs"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tokenId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/tokens/{tokenId}/deny": {
+      "post": {
+        "description": "Deny a member token's access to the organization. The token must have a pending or approved authorization request. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.",
+        "summary": "Deny member token",
+        "tags": [
+          "orgs"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tokenId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
       }
     },
     "/api/organizations/{name}/settings/tokens/{tokenId}/revoke": {
       "post": {
-        "description": "An org admin can revoke a token's access to the org. The token itself isn't deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint. Enterprise only.",
+        "description": "An org admin can revoke a token's access to the org. The token itself isn't deleted, it still works outside the org. The token id is the one displayed in the org token settings page or through the tokens listing API endpoint.",
         "summary": "Revoke member token",
         "tags": [
           "orgs"
@@ -24148,7 +24492,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-01T11:01:17.909Z",
+              "default": "2026-12-02T15:32:07.153Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24253,7 +24597,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-01T11:01:17.909Z",
+              "default": "2026-12-02T15:32:07.154Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24380,7 +24724,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-01T11:01:17.910Z",
+              "default": "2026-12-02T15:32:07.154Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24827,7 +25171,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-01T11:01:17.909Z",
+              "default": "2026-12-02T15:32:07.154Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -30677,6 +31021,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -30734,6 +31102,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -30799,6 +31191,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -30860,6 +31276,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -30917,6 +31357,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -31157,6 +31621,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -31214,6 +31702,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -31279,6 +31791,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -31340,6 +31876,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -31397,6 +31957,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -31637,6 +32221,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -31694,6 +32302,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -31759,6 +32391,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -31820,6 +32476,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -31877,6 +32557,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -36718,6 +37422,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -36775,6 +37503,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -36840,6 +37592,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -36901,6 +37677,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -36958,6 +37758,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -37225,6 +38049,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -37282,6 +38130,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -37347,6 +38219,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -37408,6 +38304,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -37465,6 +38385,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -37732,6 +38676,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -37789,6 +38757,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -37854,6 +38846,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -37915,6 +38931,30 @@
                                   "additionalProperties": false
                                 }
                               },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
                               "version": {
                                 "type": "string"
                               }
@@ -37972,6 +39012,30 @@
                                     "module",
                                     "name",
                                     "safety"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "chatTemplateFindings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "marker": {
+                                      "type": "string"
+                                    },
+                                    "level": {
+                                      "type": "string",
+                                      "enum": [
+                                        "innocuous",
+                                        "suspicious",
+                                        "dangerous"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "marker",
+                                    "level"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -51032,6 +52096,7 @@
                                                 "nebius",
                                                 "parasail",
                                                 "primeintellect",
+                                                "amazon-bedrock",
                                                 "deepseek",
                                                 "liquid",
                                                 "mistral",
@@ -52855,6 +53920,7 @@
                     "allennlp",
                     "aneforge",
                     "anemoi",
+                    "antinet",
                     "araclip",
                     "asimov",
                     "aviation-ner",
@@ -52951,6 +54017,7 @@
                     "hermes",
                     "holomotion",
                     "hezar",
+                    "hrx-loom",
                     "htrflow",
                     "hunyuan-dit",
                     "hunyuan3d-2",
@@ -53018,6 +54085,7 @@
                     "mlx",
                     "mlx-image",
                     "mlc-llm",
+                    "mlpf",
                     "model2vec",
                     "mobilint",
                     "montreal-forced-aligner",
@@ -53148,6 +54216,7 @@
                     "wham",
                     "whisperkit",
                     "wilddet3d",
+                    "yhatmodels",
                     "yolov10",
                     "yolov26",
                     "zao-lib",
@@ -53675,6 +54744,7 @@
                           "allennlp",
                           "aneforge",
                           "anemoi",
+                          "antinet",
                           "araclip",
                           "asimov",
                           "aviation-ner",
@@ -53771,6 +54841,7 @@
                           "hermes",
                           "holomotion",
                           "hezar",
+                          "hrx-loom",
                           "htrflow",
                           "hunyuan-dit",
                           "hunyuan3d-2",
@@ -53838,6 +54909,7 @@
                           "mlx",
                           "mlx-image",
                           "mlc-llm",
+                          "mlpf",
                           "model2vec",
                           "mobilint",
                           "montreal-forced-aligner",
@@ -53968,6 +55040,7 @@
                           "wham",
                           "whisperkit",
                           "wilddet3d",
+                          "yhatmodels",
                           "yolov10",
                           "yolov26",
                           "zao-lib",
@@ -54812,6 +55885,7 @@
                     "allennlp",
                     "aneforge",
                     "anemoi",
+                    "antinet",
                     "araclip",
                     "asimov",
                     "aviation-ner",
@@ -54908,6 +55982,7 @@
                     "hermes",
                     "holomotion",
                     "hezar",
+                    "hrx-loom",
                     "htrflow",
                     "hunyuan-dit",
                     "hunyuan3d-2",
@@ -54975,6 +56050,7 @@
                     "mlx",
                     "mlx-image",
                     "mlc-llm",
+                    "mlpf",
                     "model2vec",
                     "mobilint",
                     "montreal-forced-aligner",
@@ -55105,6 +56181,7 @@
                     "wham",
                     "whisperkit",
                     "wilddet3d",
+                    "yhatmodels",
                     "yolov10",
                     "yolov26",
                     "zao-lib",
@@ -62043,6 +63120,7 @@
                                         "nebius",
                                         "parasail",
                                         "primeintellect",
+                                        "amazon-bedrock",
                                         "deepseek",
                                         "liquid",
                                         "mistral",
@@ -67269,6 +68347,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "amazon-bedrock",
                                             "deepseek",
                                             "liquid",
                                             "mistral",
@@ -69888,6 +70967,7 @@
                                                 "nebius",
                                                 "parasail",
                                                 "primeintellect",
+                                                "amazon-bedrock",
                                                 "deepseek",
                                                 "liquid",
                                                 "mistral",
@@ -72378,6 +73458,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "amazon-bedrock",
                                             "deepseek",
                                             "liquid",
                                             "mistral",
@@ -74989,6 +76070,7 @@
                                                 "nebius",
                                                 "parasail",
                                                 "primeintellect",
+                                                "amazon-bedrock",
                                                 "deepseek",
                                                 "liquid",
                                                 "mistral",
@@ -77506,6 +78588,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "amazon-bedrock",
                                             "deepseek",
                                             "liquid",
                                             "mistral",
@@ -80000,6 +81083,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "amazon-bedrock",
                                             "deepseek",
                                             "liquid",
                                             "mistral",
@@ -82881,6 +83965,7 @@
                                             "nebius",
                                             "parasail",
                                             "primeintellect",
+                                            "amazon-bedrock",
                                             "deepseek",
                                             "liquid",
                                             "mistral",
@@ -85325,6 +86410,7 @@
                                                   "nebius",
                                                   "parasail",
                                                   "primeintellect",
+                                                  "amazon-bedrock",
                                                   "deepseek",
                                                   "liquid",
                                                   "mistral",
@@ -90534,6 +91620,9 @@
                         "type": "string",
                         "const": "job"
                       },
+                      "schedulingTimeoutSeconds": {
+                        "type": "number"
+                      },
                       "owner": {
                         "type": "object",
                         "properties": {
@@ -91005,6 +92094,12 @@
                           }
                         ]
                       },
+                      "schedulingTimeoutSeconds": {
+                        "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 86400
+                      },
                       "attempts": {
                         "default": 1,
                         "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -91253,6 +92348,12 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "schedulingTimeoutSeconds": {
+                        "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                        "type": "integer",
+                        "minimum": 5,
+                        "maximum": 86400
                       },
                       "attempts": {
                         "default": 1,
@@ -91628,6 +92729,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -92213,6 +93317,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -92824,6 +93931,9 @@
                       "type": "string",
                       "const": "job"
                     },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
+                    },
                     "owner": {
                       "type": "object",
                       "properties": {
@@ -93342,6 +94452,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -93890,6 +95003,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -94444,6 +95560,9 @@
                       "type": "string",
                       "const": "job"
                     },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
+                    },
                     "owner": {
                       "type": "object",
                       "properties": {
@@ -94850,6 +95969,12 @@
                               }
                             ]
                           },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
+                          },
                           "attempts": {
                             "default": 1,
                             "description": "Max number of attempts to make. For example, if you set this to 3, the job will be retried up to 2 times if it fails.",
@@ -95098,6 +96223,12 @@
                                 "type": "null"
                               }
                             ]
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "description": "Seconds the job may wait for hardware to be scheduled before it fails. Defaults to 86400 (24 hours).",
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 86400
                           },
                           "attempts": {
                             "default": 1,
@@ -95598,6 +96729,9 @@
                           ],
                           "additionalProperties": false
                         },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
+                        },
                         "resourceGroup": {
                           "type": "object",
                           "properties": {
@@ -96043,6 +97177,9 @@
                               "aliases"
                             ],
                             "additionalProperties": false
+                          },
+                          "schedulingTimeoutSeconds": {
+                            "type": "number"
                           },
                           "resourceGroup": {
                             "type": "object",
@@ -96500,6 +97637,9 @@
                           ],
                           "additionalProperties": false
                         },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
+                        },
                         "resourceGroup": {
                           "type": "object",
                           "properties": {
@@ -96926,6 +98066,9 @@
                     "type": {
                       "type": "string",
                       "const": "job"
+                    },
+                    "schedulingTimeoutSeconds": {
+                      "type": "number"
                     },
                     "owner": {
                       "type": "object",
@@ -97589,6 +98732,9 @@
                           ],
                           "additionalProperties": false
                         },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
+                        },
                         "resourceGroup": {
                           "type": "object",
                           "properties": {
@@ -98071,6 +99217,9 @@
                             "aliases"
                           ],
                           "additionalProperties": false
+                        },
+                        "schedulingTimeoutSeconds": {
+                          "type": "number"
                         },
                         "resourceGroup": {
                           "type": "object",
