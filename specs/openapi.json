@@ -4967,6 +4967,7 @@
                     "coreweave",
                     "nebius",
                     "parasail",
+                    "perplexity",
                     "primeintellect",
                     "amazon-bedrock",
                     "deepseek",
@@ -13351,6 +13352,21 @@
                             "repo.content.write"
                           ]
                         }
+                      },
+                      "disabled": {
+                        "type": "object",
+                        "properties": {
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "lockout"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "reason"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -13756,6 +13772,21 @@
                           "repo.content.write"
                         ]
                       }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "lockout"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -23737,6 +23768,7 @@
                 "tokenizers",
                 "llm-course",
                 "context-course",
+                "training-agents-course",
                 "robotics-course",
                 "mcp-course",
                 "smol-course",
@@ -24492,7 +24524,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-02T15:32:07.153Z",
+              "default": "2026-12-03T16:03:06.549Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24597,7 +24629,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-02T15:32:07.154Z",
+              "default": "2026-12-03T16:03:06.549Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24724,7 +24756,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-02T15:32:07.154Z",
+              "default": "2026-12-03T16:03:06.550Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25171,7 +25203,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-02T15:32:07.154Z",
+              "default": "2026-12-03T16:03:06.550Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -36763,6 +36795,21 @@
                             "repo.content.write"
                           ]
                         }
+                      },
+                      "disabled": {
+                        "type": "object",
+                        "properties": {
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "lockout"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "reason"
+                        ],
+                        "additionalProperties": false
                       }
                     },
                     "required": [
@@ -37171,6 +37218,21 @@
                           "repo.content.write"
                         ]
                       }
+                    },
+                    "disabled": {
+                      "type": "object",
+                      "properties": {
+                        "reason": {
+                          "type": "string",
+                          "enum": [
+                            "lockout"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "reason"
+                      ],
+                      "additionalProperties": false
                     }
                   },
                   "required": [
@@ -52095,6 +52157,7 @@
                                                 "coreweave",
                                                 "nebius",
                                                 "parasail",
+                                                "perplexity",
                                                 "primeintellect",
                                                 "amazon-bedrock",
                                                 "deepseek",
@@ -63119,6 +63182,7 @@
                                         "coreweave",
                                         "nebius",
                                         "parasail",
+                                        "perplexity",
                                         "primeintellect",
                                         "amazon-bedrock",
                                         "deepseek",
@@ -68346,6 +68410,7 @@
                                             "coreweave",
                                             "nebius",
                                             "parasail",
+                                            "perplexity",
                                             "primeintellect",
                                             "amazon-bedrock",
                                             "deepseek",
@@ -70966,6 +71031,7 @@
                                                 "coreweave",
                                                 "nebius",
                                                 "parasail",
+                                                "perplexity",
                                                 "primeintellect",
                                                 "amazon-bedrock",
                                                 "deepseek",
@@ -73457,6 +73523,7 @@
                                             "coreweave",
                                             "nebius",
                                             "parasail",
+                                            "perplexity",
                                             "primeintellect",
                                             "amazon-bedrock",
                                             "deepseek",
@@ -76069,6 +76136,7 @@
                                                 "coreweave",
                                                 "nebius",
                                                 "parasail",
+                                                "perplexity",
                                                 "primeintellect",
                                                 "amazon-bedrock",
                                                 "deepseek",
@@ -78587,6 +78655,7 @@
                                             "coreweave",
                                             "nebius",
                                             "parasail",
+                                            "perplexity",
                                             "primeintellect",
                                             "amazon-bedrock",
                                             "deepseek",
@@ -81082,6 +81151,7 @@
                                             "coreweave",
                                             "nebius",
                                             "parasail",
+                                            "perplexity",
                                             "primeintellect",
                                             "amazon-bedrock",
                                             "deepseek",
@@ -83964,6 +84034,7 @@
                                             "coreweave",
                                             "nebius",
                                             "parasail",
+                                            "perplexity",
                                             "primeintellect",
                                             "amazon-bedrock",
                                             "deepseek",
@@ -86409,6 +86480,7 @@
                                                   "coreweave",
                                                   "nebius",
                                                   "parasail",
+                                                  "perplexity",
                                                   "primeintellect",
                                                   "amazon-bedrock",
                                                   "deepseek",
@@ -91361,6 +91433,15 @@
                       },
                       "unitLabel": {
                         "type": "string"
+                      },
+                      "availability": {
+                        "description": "Whether a job submitted now would get this hardware soon. Absent when unknown.",
+                        "type": "string",
+                        "enum": [
+                          "available",
+                          "low",
+                          "not_available"
+                        ]
                       }
                     },
                     "required": [
@@ -91381,7 +91462,23 @@
             },
             "description": "Available job hardware (public only)"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "arch",
+            "in": "query",
+            "schema": {
+              "default": "amd64",
+              "description": "CPU architecture of the job, for `availability`",
+              "type": "string",
+              "enum": [
+                "amd64",
+                "arm64"
+              ]
+            },
+            "required": false
+          }
+        ]
       }
     },
     "/api/jobs/{namespace}": {
