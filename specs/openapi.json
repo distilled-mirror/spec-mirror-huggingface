@@ -5949,6 +5949,210 @@
         ]
       }
     },
+    "/api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}": {
+      "put": {
+        "description": "Link a SCIM group to a resource group with the given role, or change the role of an existing link. Members of the SCIM group are added to the resource group, which then stays in sync with the SCIM group's members.\n\nA resource group must have no members and auto-join disabled when it's first linked. The SCIM group id is the `id` returned by the SCIM `/Groups` endpoints.",
+        "summary": "Link SCIM group",
+        "tags": [
+          "resource-groups"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "write",
+                      "contributor",
+                      "read",
+                      "no_access",
+                      "inherit"
+                    ]
+                  }
+                },
+                "required": [
+                  "role"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 24,
+                        "maxLength": 24,
+                        "pattern": "^[0-9a-f]{24}$",
+                        "description": "A hex string of 24 characters representing an ObjectId."
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "admin",
+                          "write",
+                          "contributor",
+                          "read",
+                          "no_access",
+                          "inherit"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "role"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "Resource groups linked to the SCIM group"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceGroupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      },
+      "delete": {
+        "description": "Unlink a SCIM group from a resource group. Members of the SCIM group are removed from the resource group, unless another linked SCIM group still maps them to it.",
+        "summary": "Unlink SCIM group",
+        "tags": [
+          "resource-groups"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 24,
+                        "maxLength": 24,
+                        "pattern": "^[0-9a-f]{24}$",
+                        "description": "A hex string of 24 characters representing an ObjectId."
+                      },
+                      "role": {
+                        "type": "string",
+                        "enum": [
+                          "admin",
+                          "write",
+                          "contributor",
+                          "read",
+                          "no_access",
+                          "inherit"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "role"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "Resource groups linked to the SCIM group"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "groupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resourceGroupId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
     "/api/organizations/{name}/settings/sso/credentials": {
       "put": {
         "description": "Update SSO credentials of the organization's SSO configuration. SSO stays enabled and does not need to be re-tested, so rotation causes no downtime. Requires a paid plan.",
@@ -24524,7 +24728,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-03T16:03:06.549Z",
+              "default": "2026-12-04T21:53:59.827Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24629,7 +24833,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-03T16:03:06.549Z",
+              "default": "2026-12-04T21:53:59.828Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24756,7 +24960,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-03T16:03:06.550Z",
+              "default": "2026-12-04T21:53:59.828Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25203,7 +25407,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-03T16:03:06.550Z",
+              "default": "2026-12-04T21:53:59.828Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -89427,6 +89631,11 @@
                       "string"
                     ]
                   },
+                  "description": {
+                    "description": "Free-text description. An empty string removes it.",
+                    "type": "string",
+                    "maxLength": 500
+                  },
                   "cdnRegions": {
                     "type": "array",
                     "items": {
@@ -89468,6 +89677,11 @@
                   "properties": {
                     "private": {
                       "type": "boolean"
+                    },
+                    "description": {
+                      "description": "Free-text description. An empty string removes it.",
+                      "type": "string",
+                      "maxLength": 500
                     },
                     "cdnRegions": {
                       "type": "array",
@@ -89543,6 +89757,11 @@
                       "string"
                     ]
                   },
+                  "description": {
+                    "description": "Free-text description. An empty string removes it.",
+                    "type": "string",
+                    "maxLength": 500
+                  },
                   "cdnRegions": {
                     "type": "array",
                     "items": {
@@ -89584,6 +89803,11 @@
                   "properties": {
                     "private": {
                       "type": "boolean"
+                    },
+                    "description": {
+                      "description": "Free-text description. An empty string removes it.",
+                      "type": "string",
+                      "maxLength": 500
                     },
                     "cdnRegions": {
                       "type": "array",
