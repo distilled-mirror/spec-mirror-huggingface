@@ -1588,6 +1588,9 @@
                       "launch_training_cluster": {
                         "type": "boolean"
                       },
+                      "org_features_unlocked": {
+                        "type": "boolean"
+                      },
                       "org_request": {
                         "type": "boolean"
                       },
@@ -5474,6 +5477,7 @@
                                       "org.members.write",
                                       "org.networkSecurity.read",
                                       "org.networkSecurity.write",
+                                      "org.oauthApps.write",
                                       "org.analytics.read",
                                       "org.repos.read",
                                       "org.auditLog.write",
@@ -5793,6 +5797,329 @@
           }
         ],
         "x-badges": [
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/oauth-apps": {
+      "get": {
+        "description": "List the organization's OAuth app requests and decisions, newest first.",
+        "summary": "OAuth app approvals",
+        "tags": [
+          "orgs"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "app": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 24,
+                            "maxLength": 24,
+                            "pattern": "^[0-9a-f]{24}$",
+                            "description": "A hex string of 24 characters representing an ObjectId."
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "clientId": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "logoUrl": {
+                            "type": "string"
+                          },
+                          "scope": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "openid",
+                                "profile",
+                                "email",
+                                "read-repos",
+                                "gated-repos",
+                                "request-gated-repos",
+                                "contribute-repos",
+                                "write-repos",
+                                "manage-repos",
+                                "manage-repos:containers",
+                                "read-mcp",
+                                "read-collections",
+                                "write-collections",
+                                "write-discussions",
+                                "read-billing",
+                                "read-memberships",
+                                "inference-api",
+                                "jobs",
+                                "read-endpoints",
+                                "write-endpoints",
+                                "webhooks",
+                                "read-network-security",
+                                "write-network-security"
+                              ]
+                            },
+                            "description": "Scopes the app can ask members for"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "clientId",
+                          "scope"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "pending",
+                          "approved",
+                          "denied"
+                        ]
+                      },
+                      "requested": {
+                        "type": "object",
+                        "properties": {
+                          "by": {
+                            "description": "Unset if the user was deleted",
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "fullname": {
+                                "type": "string"
+                              },
+                              "avatarUrl": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "fullname",
+                              "avatarUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "at"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "decided": {
+                        "type": "object",
+                        "properties": {
+                          "by": {
+                            "description": "Unset if the user was deleted",
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "fullname": {
+                                "type": "string"
+                              },
+                              "avatarUrl": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "fullname",
+                              "avatarUrl"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                          }
+                        },
+                        "required": [
+                          "at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "app",
+                      "status",
+                      "requested"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            },
+            "description": "OAuth app approvals of the organization",
+            "headers": {
+              "Link": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                },
+                "description": "Link header for pagination, can contain a `rel=\"next\"` link"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "description": "Pagination cursor from the `Link` header",
+              "type": "string",
+              "minLength": 24,
+              "maxLength": 24,
+              "pattern": "^[0-9a-fA-F]{24}$"
+            },
+            "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "default": 100,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "required": false
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/oauth-apps/{appId}/approve": {
+      "post": {
+        "description": "Approve the OAuth app. Members who picked the organization when they authorized the app get their rights there on their next request, without authorizing it again.",
+        "summary": "Approve OAuth app",
+        "tags": [
+          "orgs"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/oauth-apps/{appId}/deny": {
+      "post": {
+        "description": "Deny the OAuth app. Its tokens lose their rights in the organization on the next request and keep working everywhere else.",
+        "summary": "Deny OAuth app",
+        "tags": [
+          "orgs"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
           {
             "name": "Enterprise",
             "position": "before"
@@ -6343,6 +6670,11 @@
                           "org.token_approval.authorization_request.denied",
                           "org.token_repo_scope.enabled",
                           "org.token_repo_scope.disabled",
+                          "org.oauth_app_approval.enabled",
+                          "org.oauth_app_approval.disabled",
+                          "org.oauth_app_approval.requested",
+                          "org.oauth_app_approval.approved",
+                          "org.oauth_app_approval.denied",
                           "org.audit_log.export",
                           "org.repo_analytics.export",
                           "org.blog_analytics.export",
@@ -11697,6 +12029,134 @@
             "schema": {
               "type": "string"
             }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/publisher/blog-analytics/export": {
+      "get": {
+        "description": "Download the daily views of the organization's published blog posts over the last 90 days as a CSV file, with the columns `blogTitle,blogUrl,publishedAt,date,humanViews,humanVisitors,agentViews`.",
+        "summary": "Export blog analytics",
+        "tags": [
+          "orgs",
+          "blogs"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The CSV report",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                },
+                "description": "The filename of the report"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-badges": [
+          {
+            "name": "Team",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise",
+            "position": "before"
+          },
+          {
+            "name": "Enterprise Plus",
+            "position": "before"
+          },
+          {
+            "name": "Academia Hub",
+            "position": "before"
+          }
+        ]
+      }
+    },
+    "/api/organizations/{name}/settings/publisher/analytics/export": {
+      "get": {
+        "description": "Download the daily download counts of the organization's models and datasets as a CSV file, with the columns `repoType,repoName,total,timestamp,downloads`.",
+        "summary": "Export repo analytics",
+        "tags": [
+          "orgs"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "The CSV report",
+            "headers": {
+              "Content-Disposition": {
+                "schema": {
+                  "$schema": "https://json-schema.org/draft/2020-12/schema",
+                  "type": "string"
+                },
+                "description": "The filename of the report"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "publicOnly",
+            "in": "query",
+            "schema": {
+              "description": "Only include public repositories",
+              "type": "string"
+            },
+            "required": false
           }
         ],
         "x-badges": [
@@ -20158,7 +20618,8 @@
                                 "token-policy",
                                 "token-revoked",
                                 "sso",
-                                "ip"
+                                "ip",
+                                "oauth-app-policy"
                               ]
                             }
                           },
@@ -20395,7 +20856,8 @@
                                 "token-policy",
                                 "token-revoked",
                                 "sso",
-                                "ip"
+                                "ip",
+                                "oauth-app-policy"
                               ]
                             }
                           },
@@ -20510,8 +20972,8 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "minLength": 1,
-              "description": "Registry service identifier — placed in the JWT `aud` claim."
+              "const": "https://cr.hf.co",
+              "description": "The registry's URL, as in its challenge — placed in the JWT `aud` claim."
             },
             "required": true
           },
@@ -24427,7 +24889,8 @@
                                     "token-policy",
                                     "token-revoked",
                                     "sso",
-                                    "ip"
+                                    "ip",
+                                    "oauth-app-policy"
                                   ]
                                 }
                               },
@@ -24728,7 +25191,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-04T21:52:57.568Z",
+              "default": "2026-12-08T10:15:44.395Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24833,7 +25296,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-04T21:52:57.569Z",
+              "default": "2026-12-08T10:15:44.396Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -24960,7 +25423,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-04T21:52:57.569Z",
+              "default": "2026-12-08T10:15:44.396Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25407,7 +25870,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-04T21:52:57.569Z",
+              "default": "2026-12-08T10:15:44.396Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
