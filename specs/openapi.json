@@ -25201,7 +25201,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-11T14:21:47.095Z",
+              "default": "2026-12-14T11:51:09.629Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25306,7 +25306,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-11T14:21:47.095Z",
+              "default": "2026-12-14T11:51:09.630Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25433,7 +25433,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-11T14:21:47.096Z",
+              "default": "2026-12-14T11:51:09.630Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25880,7 +25880,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-11T14:21:47.095Z",
+              "default": "2026-12-14T11:51:09.630Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -60935,31 +60935,13 @@
                             "type": "string"
                           },
                           "serviceAccount": {
-                            "description": "Set when the user is a service account",
+                            "description": "Present when the requester is a service account acting for an organization",
                             "type": "object",
                             "properties": {
-                              "id": {
-                                "type": "string",
-                                "minLength": 24,
-                                "maxLength": 24,
-                                "pattern": "^[0-9a-f]{24}$",
-                                "description": "A hex string of 24 characters representing an ObjectId."
-                              },
-                              "org": {
-                                "type": "string"
-                              },
-                              "orgAvatarUrl": {
-                                "type": "string"
-                              },
-                              "description": {
+                              "orgName": {
                                 "type": "string"
                               }
                             },
-                            "required": [
-                              "id",
-                              "org",
-                              "orgAvatarUrl"
-                            ],
                             "additionalProperties": false
                           },
                           "type": {
@@ -61388,31 +61370,13 @@
                             "type": "string"
                           },
                           "serviceAccount": {
-                            "description": "Set when the user is a service account",
+                            "description": "Present when the requester is a service account acting for an organization",
                             "type": "object",
                             "properties": {
-                              "id": {
-                                "type": "string",
-                                "minLength": 24,
-                                "maxLength": 24,
-                                "pattern": "^[0-9a-f]{24}$",
-                                "description": "A hex string of 24 characters representing an ObjectId."
-                              },
-                              "org": {
-                                "type": "string"
-                              },
-                              "orgAvatarUrl": {
-                                "type": "string"
-                              },
-                              "description": {
+                              "orgName": {
                                 "type": "string"
                               }
                             },
-                            "required": [
-                              "id",
-                              "org",
-                              "orgAvatarUrl"
-                            ],
                             "additionalProperties": false
                           },
                           "type": {
