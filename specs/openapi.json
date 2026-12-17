@@ -25296,7 +25296,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-15T18:04:28.217Z",
+              "default": "2026-12-16T16:46:09.760Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25401,7 +25401,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-15T18:04:28.217Z",
+              "default": "2026-12-16T16:46:09.760Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25528,7 +25528,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-15T18:04:28.218Z",
+              "default": "2026-12-16T16:46:09.760Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25975,7 +25975,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-15T18:04:28.218Z",
+              "default": "2026-12-16T16:46:09.760Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -94158,56 +94158,6 @@
         ]
       }
     },
-    "/api/jobs/{namespace}/label-counts": {
-      "get": {
-        "description": "List the labels used by an entity's jobs with the number of jobs for each, up to 200 labels. Labels of the most recent jobs come first.",
-        "summary": "List job labels",
-        "tags": [
-          "jobs"
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "label": {
-                        "type": "string",
-                        "description": "The label, formatted as 'key=value'"
-                      },
-                      "count": {
-                        "type": "number",
-                        "description": "The number of jobs with this label"
-                      }
-                    },
-                    "required": [
-                      "label",
-                      "count"
-                    ],
-                    "additionalProperties": false
-                  }
-                }
-              }
-            },
-            "description": "The labels and their job counts"
-          }
-        },
-        "parameters": [
-          {
-            "name": "namespace",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ]
-      }
-    },
     "/api/jobs/{namespace}/{jobId}": {
       "get": {
         "summary": "Get a job",
@@ -100948,31 +100898,8 @@
                         "description": "Rounded up to a whole GiB"
                       },
                       "performance": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
-                          },
-                          {
-                            "type": "object",
-                            "properties": {
-                              "iops": {
-                                "type": "integer",
-                                "exclusiveMinimum": 0,
-                                "maximum": 9007199254740991
-                              },
-                              "throughputMBps": {
-                                "type": "number",
-                                "exclusiveMinimum": 0
-                              }
-                            },
-                            "required": [
-                              "iops",
-                              "throughputMBps"
-                            ]
-                          }
-                        ],
-                        "description": "A disk performance tier, or custom IOPS and throughput"
+                        "type": "string",
+                        "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
                       },
                       "autoGrow": {
                         "type": "object",
@@ -101701,30 +101628,7 @@
                   },
                   "diskPerformance": {
                     "description": "Changes the disk performance live",
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "description": "A disk performance tier, from `GET /api/vps/disk-performances`"
-                      },
-                      {
-                        "type": "object",
-                        "properties": {
-                          "iops": {
-                            "type": "integer",
-                            "exclusiveMinimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "throughputMBps": {
-                            "type": "number",
-                            "exclusiveMinimum": 0
-                          }
-                        },
-                        "required": [
-                          "iops",
-                          "throughputMBps"
-                        ]
-                      }
-                    ]
+                    "type": "string"
                   }
                 }
               }
