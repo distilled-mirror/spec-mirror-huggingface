@@ -20480,6 +20480,51 @@
         }
       }
     },
+    "/oauth/revoke": {
+      "post": {
+        "description": "Revoke an OAuth 2.0 access token or refresh token (RFC 7009). Revoking a refresh token invalidates all access tokens minted from it; revoking an access token also invalidates its paired refresh token (if any) and sibling access tokens. Confidential clients must authenticate via HTTP Basic or `client_id`/`client_secret` in the body; public clients pass `client_id`. Always returns 200 when client authentication succeeds, even if the token is invalid, already revoked, or does not belong to the client.",
+        "summary": "Revoke OAuth token",
+        "tags": [
+          "oauth"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000,
+                    "description": "The OAuth access token or refresh token to revoke"
+                  },
+                  "token_type_hint": {
+                    "description": "Optional hint about the token type (\"access_token\" or \"refresh_token\")",
+                    "type": "string"
+                  },
+                  "client_id": {
+                    "description": "OAuth client ID (required unless using Basic auth)",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "client_secret": {
+                    "description": "OAuth client secret for client_secret_post authentication",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "description": "Revoke an OAuth token as per https://datatracker.ietf.org/doc/html/rfc7009#section-2.1"
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
     "/oauth/device": {
       "post": {
         "summary": "Initiate device authorization",
@@ -25534,7 +25579,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-21T14:34:25.507Z",
+              "default": "2026-12-22T13:27:52.692Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25639,7 +25684,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-21T14:34:25.507Z",
+              "default": "2026-12-22T13:27:52.693Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25766,7 +25811,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-21T14:34:25.508Z",
+              "default": "2026-12-22T13:27:52.694Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -26213,7 +26258,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-21T14:34:25.508Z",
+              "default": "2026-12-22T13:27:52.693Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
