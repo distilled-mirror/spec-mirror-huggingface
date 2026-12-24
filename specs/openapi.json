@@ -2268,20 +2268,23 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
                               "type": "object",
                               "properties": {
                                 "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bucket",
-                                    "model",
-                                    "dataset",
-                                    "space",
-                                    "container-creds"
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bucket",
+                                        "model",
+                                        "dataset",
+                                        "space"
+                                      ]
+                                    }
                                   ]
                                 },
                                 "source": {
@@ -2299,7 +2302,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                                  "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -2524,20 +2527,23 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
                               "type": "object",
                               "properties": {
                                 "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bucket",
-                                    "model",
-                                    "dataset",
-                                    "space",
-                                    "container-creds"
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bucket",
+                                        "model",
+                                        "dataset",
+                                        "space"
+                                      ]
+                                    }
                                   ]
                                 },
                                 "source": {
@@ -2555,7 +2561,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                                  "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -3607,20 +3613,23 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
                               "type": "object",
                               "properties": {
                                 "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bucket",
-                                    "model",
-                                    "dataset",
-                                    "space",
-                                    "container-creds"
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bucket",
+                                        "model",
+                                        "dataset",
+                                        "space"
+                                      ]
+                                    }
                                   ]
                                 },
                                 "source": {
@@ -3638,7 +3647,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                                  "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -3863,20 +3872,23 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
                               "type": "object",
                               "properties": {
                                 "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bucket",
-                                    "model",
-                                    "dataset",
-                                    "space",
-                                    "container-creds"
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bucket",
+                                        "model",
+                                        "dataset",
+                                        "space"
+                                      ]
+                                    }
                                   ]
                                 },
                                 "source": {
@@ -3894,7 +3906,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                                  "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -25579,7 +25591,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-22T13:27:52.692Z",
+              "default": "2026-12-23T17:52:26.853Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25684,7 +25696,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-22T13:27:52.693Z",
+              "default": "2026-12-23T17:52:26.853Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25811,7 +25823,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-22T13:27:52.694Z",
+              "default": "2026-12-23T17:52:26.853Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -26258,7 +26270,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-22T13:27:52.693Z",
+              "default": "2026-12-23T17:52:26.853Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -59655,7 +59667,7 @@
                           "type": "string"
                         },
                         "readOnly": {
-                          "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                          "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                           "type": "boolean"
                         },
                         "path": {
@@ -60720,7 +60732,7 @@
                               "type": "string"
                             },
                             "readOnly": {
-                              "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                              "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                               "type": "boolean"
                             },
                             "path": {
@@ -63985,7 +63997,7 @@
                           "type": "string"
                         },
                         "readOnly": {
-                          "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                          "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                           "type": "boolean"
                         },
                         "path": {
@@ -95056,20 +95068,23 @@
                         "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                       },
                       "volumes": {
-                        "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                        "description": "HuggingFace Buckets or Repos to mount in the job container.",
                         "minItems": 1,
                         "type": "array",
                         "items": {
                           "type": "object",
                           "properties": {
                             "type": {
-                              "type": "string",
-                              "enum": [
-                                "bucket",
-                                "model",
-                                "dataset",
-                                "space",
-                                "container-creds"
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "bucket",
+                                    "model",
+                                    "dataset",
+                                    "space"
+                                  ]
+                                }
                               ]
                             },
                             "source": {
@@ -95087,7 +95102,7 @@
                               "type": "string"
                             },
                             "readOnly": {
-                              "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                              "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                               "type": "boolean"
                             },
                             "path": {
@@ -95312,20 +95327,23 @@
                         "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                       },
                       "volumes": {
-                        "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                        "description": "HuggingFace Buckets or Repos to mount in the job container.",
                         "minItems": 1,
                         "type": "array",
                         "items": {
                           "type": "object",
                           "properties": {
                             "type": {
-                              "type": "string",
-                              "enum": [
-                                "bucket",
-                                "model",
-                                "dataset",
-                                "space",
-                                "container-creds"
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "enum": [
+                                    "bucket",
+                                    "model",
+                                    "dataset",
+                                    "space"
+                                  ]
+                                }
                               ]
                             },
                             "source": {
@@ -95343,7 +95361,7 @@
                               "type": "string"
                             },
                             "readOnly": {
-                              "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                              "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                               "type": "boolean"
                             },
                             "path": {
@@ -98933,20 +98951,23 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
                               "type": "object",
                               "properties": {
                                 "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bucket",
-                                    "model",
-                                    "dataset",
-                                    "space",
-                                    "container-creds"
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bucket",
+                                        "model",
+                                        "dataset",
+                                        "space"
+                                      ]
+                                    }
                                   ]
                                 },
                                 "source": {
@@ -98964,7 +98985,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                                  "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
@@ -99189,20 +99210,23 @@
                             "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
                           },
                           "volumes": {
-                            "description": "HuggingFace Buckets or Repos to mount in the job container. A `container-creds` volume mounts a docker `config.json` for one cr.hf.co container repo at `mountPath`, with push rights when `readOnly` is false.",
+                            "description": "HuggingFace Buckets or Repos to mount in the job container.",
                             "minItems": 1,
                             "type": "array",
                             "items": {
                               "type": "object",
                               "properties": {
                                 "type": {
-                                  "type": "string",
-                                  "enum": [
-                                    "bucket",
-                                    "model",
-                                    "dataset",
-                                    "space",
-                                    "container-creds"
+                                  "anyOf": [
+                                    {
+                                      "type": "string",
+                                      "enum": [
+                                        "bucket",
+                                        "model",
+                                        "dataset",
+                                        "space"
+                                      ]
+                                    }
                                   ]
                                 },
                                 "source": {
@@ -99220,7 +99244,7 @@
                                   "type": "string"
                                 },
                                 "readOnly": {
-                                  "description": "Read-only mount: the default for repos and container creds (`false` on `container-creds` mounts a push credential), `false` by default for buckets.",
+                                  "description": "Read-only mount: the default for repos, `false` by default for buckets.",
                                   "type": "boolean"
                                 },
                                 "path": {
