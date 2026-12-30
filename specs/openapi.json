@@ -977,7 +977,9 @@
             "name": "repoName",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
             },
             "required": false
           },
@@ -1107,7 +1109,9 @@
             "name": "repoName",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
             },
             "required": false
           },
@@ -1250,7 +1254,9 @@
             "name": "repoName",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
             },
             "required": false
           },
@@ -1761,17 +1767,6 @@
                               "dockerImage": {
                                 "type": "string"
                               },
-                              "spaceId": {
-                                "allOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "string",
-                                    "minLength": 1
-                                  }
-                                ]
-                              },
                               "environment": {
                                 "default": {},
                                 "type": "object",
@@ -1863,6 +1858,17 @@
                                   "pattern": "^[a-zA-Z0-9_-]*$"
                                 },
                                 "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                              },
+                              "spaceId": {
+                                "allOf": [
+                                  {
+                                    "type": "string"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                ]
                               },
                               "secrets": {
                                 "type": "array",
@@ -1893,9 +1899,6 @@
                                   }
                                 ]
                               },
-                              "spaceId": {
-                                "type": "string"
-                              },
                               "environment": {
                                 "default": {},
                                 "type": "object",
@@ -1987,6 +1990,9 @@
                                   "pattern": "^[a-zA-Z0-9_-]*$"
                                 },
                                 "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                              },
+                              "spaceId": {
+                                "type": "string"
                               },
                               "secrets": {
                                 "type": "array",
@@ -2140,11 +2146,22 @@
                           "spaceId": {
                             "allOf": [
                               {
-                                "type": "string"
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 200,
+                                    "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "const": ""
+                                  }
+                                ]
                               },
                               {
                                 "type": "string",
-                                "minLength": 1
+                                "maxLength": 200,
+                                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                               }
                             ]
                           },
@@ -2289,6 +2306,8 @@
                                 },
                                 "source": {
                                   "type": "string",
+                                  "maxLength": 200,
+                                  "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                                   "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                                 },
                                 "mountPath": {
@@ -2397,7 +2416,17 @@
                         "type": "object",
                         "properties": {
                           "spaceId": {
-                            "type": "string"
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200,
+                                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                              },
+                              {
+                                "type": "string",
+                                "const": ""
+                              }
+                            ]
                           },
                           "dockerImage": {
                             "allOf": [
@@ -2548,6 +2577,8 @@
                                 },
                                 "source": {
                                   "type": "string",
+                                  "maxLength": 200,
+                                  "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                                   "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                                 },
                                 "mountPath": {
@@ -2722,17 +2753,6 @@
                                 "dockerImage": {
                                   "type": "string"
                                 },
-                                "spaceId": {
-                                  "allOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "string",
-                                      "minLength": 1
-                                    }
-                                  ]
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -2824,6 +2844,17 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "allOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  ]
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -2854,9 +2885,6 @@
                                     }
                                   ]
                                 },
-                                "spaceId": {
-                                  "type": "string"
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -2948,6 +2976,9 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "type": "string"
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -3090,17 +3121,6 @@
                                 "dockerImage": {
                                   "type": "string"
                                 },
-                                "spaceId": {
-                                  "allOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "string",
-                                      "minLength": 1
-                                    }
-                                  ]
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -3192,6 +3212,17 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "allOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  ]
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -3222,9 +3253,6 @@
                                     }
                                   ]
                                 },
-                                "spaceId": {
-                                  "type": "string"
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -3316,6 +3344,9 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "type": "string"
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -3485,11 +3516,22 @@
                           "spaceId": {
                             "allOf": [
                               {
-                                "type": "string"
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 200,
+                                    "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "const": ""
+                                  }
+                                ]
                               },
                               {
                                 "type": "string",
-                                "minLength": 1
+                                "maxLength": 200,
+                                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                               }
                             ]
                           },
@@ -3634,6 +3676,8 @@
                                 },
                                 "source": {
                                   "type": "string",
+                                  "maxLength": 200,
+                                  "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                                   "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                                 },
                                 "mountPath": {
@@ -3742,7 +3786,17 @@
                         "type": "object",
                         "properties": {
                           "spaceId": {
-                            "type": "string"
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200,
+                                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                              },
+                              {
+                                "type": "string",
+                                "const": ""
+                              }
+                            ]
                           },
                           "dockerImage": {
                             "allOf": [
@@ -3893,6 +3947,8 @@
                                 },
                                 "source": {
                                   "type": "string",
+                                  "maxLength": 200,
+                                  "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                                   "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                                 },
                                 "mountPath": {
@@ -4067,17 +4123,6 @@
                                 "dockerImage": {
                                   "type": "string"
                                 },
-                                "spaceId": {
-                                  "allOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "string",
-                                      "minLength": 1
-                                    }
-                                  ]
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -4169,6 +4214,17 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "allOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  ]
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -4199,9 +4255,6 @@
                                     }
                                   ]
                                 },
-                                "spaceId": {
-                                  "type": "string"
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -4293,6 +4346,9 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "type": "string"
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -4477,17 +4533,6 @@
                                 "dockerImage": {
                                   "type": "string"
                                 },
-                                "spaceId": {
-                                  "allOf": [
-                                    {
-                                      "type": "string"
-                                    },
-                                    {
-                                      "type": "string",
-                                      "minLength": 1
-                                    }
-                                  ]
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -4579,6 +4624,17 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "allOf": [
+                                    {
+                                      "type": "string"
+                                    },
+                                    {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  ]
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -4609,9 +4665,6 @@
                                     }
                                   ]
                                 },
-                                "spaceId": {
-                                  "type": "string"
-                                },
                                 "environment": {
                                   "default": {},
                                   "type": "object",
@@ -4703,6 +4756,9 @@
                                     "pattern": "^[a-zA-Z0-9_-]*$"
                                   },
                                   "description": "Labels for the job as key-value pairs. Both keys and values must be max 100 characters and contain only alphanumeric characters, dashes, and underscores."
+                                },
+                                "spaceId": {
+                                  "type": "string"
                                 },
                                 "secrets": {
                                   "type": "array",
@@ -5155,7 +5211,8 @@
                         "enum": [
                           "public",
                           "private",
-                          "protected"
+                          "protected",
+                          "protected-listed"
                         ]
                       },
                       "storage": {
@@ -6281,7 +6338,8 @@
                         "enum": [
                           "public",
                           "private",
-                          "protected"
+                          "protected",
+                          "protected-listed"
                         ]
                       },
                       "storage": {
@@ -25591,7 +25649,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-28T19:22:31.708Z",
+              "default": "2026-12-29T21:47:20.591Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25696,7 +25754,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-28T19:22:31.708Z",
+              "default": "2026-12-29T21:47:20.591Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25823,7 +25881,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-28T19:22:31.709Z",
+              "default": "2026-12-29T21:47:20.592Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -26270,7 +26328,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-28T19:22:31.708Z",
+              "default": "2026-12-29T21:47:20.592Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -29905,7 +29963,8 @@
                       },
                       "name": {
                         "type": "string",
-                        "minLength": 1
+                        "maxLength": 200,
+                        "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                       }
                     },
                     "required": [
@@ -30125,7 +30184,8 @@
                       },
                       "name": {
                         "type": "string",
-                        "minLength": 1
+                        "maxLength": 200,
+                        "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                       }
                     },
                     "required": [
@@ -30345,7 +30405,8 @@
                       },
                       "name": {
                         "type": "string",
-                        "minLength": 1
+                        "maxLength": 200,
+                        "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                       }
                     },
                     "required": [
@@ -30565,7 +30626,8 @@
                       },
                       "name": {
                         "type": "string",
-                        "minLength": 1
+                        "maxLength": 200,
+                        "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                       }
                     },
                     "required": [
@@ -30785,7 +30847,8 @@
                       },
                       "name": {
                         "type": "string",
-                        "minLength": 1
+                        "maxLength": 200,
+                        "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                       }
                     },
                     "required": [
@@ -37025,12 +37088,13 @@
                     "type": "boolean"
                   },
                   "visibility": {
-                    "description": "Repository visibility. `protected` is only supported for Spaces.",
+                    "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.",
                     "type": "string",
                     "enum": [
-                      "private",
                       "public",
-                      "protected"
+                      "private",
+                      "protected",
+                      "protected-listed"
                     ]
                   },
                   "discussionsDisabled": {
@@ -37130,12 +37194,13 @@
                       "type": "boolean"
                     },
                     "visibility": {
-                      "description": "Repository visibility. `protected` is only supported for Spaces.",
+                      "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.",
                       "type": "string",
                       "enum": [
-                        "private",
                         "public",
-                        "protected"
+                        "private",
+                        "protected",
+                        "protected-listed"
                       ]
                     },
                     "discussionsDisabled": {
@@ -37266,12 +37331,13 @@
                     "type": "boolean"
                   },
                   "visibility": {
-                    "description": "Repository visibility. `protected` is only supported for Spaces.",
+                    "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.",
                     "type": "string",
                     "enum": [
-                      "private",
                       "public",
-                      "protected"
+                      "private",
+                      "protected",
+                      "protected-listed"
                     ]
                   },
                   "discussionsDisabled": {
@@ -37371,12 +37437,13 @@
                       "type": "boolean"
                     },
                     "visibility": {
-                      "description": "Repository visibility. `protected` is only supported for Spaces.",
+                      "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.",
                       "type": "string",
                       "enum": [
-                        "private",
                         "public",
-                        "protected"
+                        "private",
+                        "protected",
+                        "protected-listed"
                       ]
                     },
                     "discussionsDisabled": {
@@ -37507,12 +37574,13 @@
                     "type": "boolean"
                   },
                   "visibility": {
-                    "description": "Repository visibility. `protected` is only supported for Spaces.",
+                    "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.",
                     "type": "string",
                     "enum": [
-                      "private",
                       "public",
-                      "protected"
+                      "private",
+                      "protected",
+                      "protected-listed"
                     ]
                   },
                   "discussionsDisabled": {
@@ -37612,12 +37680,13 @@
                       "type": "boolean"
                     },
                     "visibility": {
-                      "description": "Repository visibility. `protected` is only supported for Spaces.",
+                      "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces.",
                       "type": "string",
                       "enum": [
-                        "private",
                         "public",
-                        "protected"
+                        "private",
+                        "protected",
+                        "protected-listed"
                       ]
                     },
                     "discussionsDisabled": {
@@ -41229,6 +41298,27 @@
                                 "additionalProperties": false
                               }
                             ]
+                          },
+                          "agent": {
+                            "description": "The agent of the author that opened the discussion",
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "fullname": {
+                                "type": "string"
+                              },
+                              "avatarUrl": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "fullname",
+                              "avatarUrl"
+                            ],
+                            "additionalProperties": false
                           },
                           "repo": {
                             "$ref": "#/components/schemas/RepoId"
@@ -54244,10 +54334,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -54549,10 +54643,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -55294,10 +55392,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -55501,7 +55603,8 @@
                                     "enum": [
                                       "public",
                                       "private",
-                                      "protected"
+                                      "protected",
+                                      "protected-listed"
                                     ]
                                   }
                                 },
@@ -56199,6 +56302,7 @@
                     "akeratos",
                     "alkove",
                     "allennlp",
+                    "alphanovo",
                     "amafloat",
                     "aneforge",
                     "anemoi",
@@ -56215,7 +56319,9 @@
                     "bboxmaskpose",
                     "ben2",
                     "bertopic",
+                    "bi-jros",
                     "big_vision",
+                    "bihaba-serve",
                     "bionemo",
                     "birder",
                     "birefnet",
@@ -56265,6 +56371,7 @@
                     "drinkme",
                     "dudz-kestrel",
                     "duo-world-model",
+                    "duolm",
                     "easydetect",
                     "edsnlp",
                     "egohand",
@@ -56275,6 +56382,7 @@
                     "erallm",
                     "espnet",
                     "eupe",
+                    "euphon-vad-r",
                     "f2edit",
                     "fahr-face",
                     "fairseq",
@@ -56299,9 +56407,11 @@
                     "glyd",
                     "glyph-byt5",
                     "granite-library",
+                    "greek-ocr-toolkit",
                     "grok",
                     "habibi-tts",
                     "hallo",
+                    "hatchfinder",
                     "minimax-h3",
                     "mect",
                     "hermes",
@@ -56403,6 +56513,7 @@
                     "opencomplex2",
                     "opendde",
                     "opendecision",
+                    "openocrv2",
                     "openpeerllm",
                     "open-sora",
                     "outetts",
@@ -56415,6 +56526,7 @@
                     "piper",
                     "pixeldense",
                     "pocket-tts",
+                    "pokka",
                     "pqgan",
                     "protomotions",
                     "pruna-ai",
@@ -56427,6 +56539,7 @@
                     "quantumpeer",
                     "qwen3_tts",
                     "radiance",
+                    "recoverjev",
                     "recurrentgemma",
                     "redefiner",
                     "relik",
@@ -56756,7 +56869,9 @@
             "name": "repoName",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
             },
             "required": false
           },
@@ -57053,6 +57168,7 @@
                           "akeratos",
                           "alkove",
                           "allennlp",
+                          "alphanovo",
                           "amafloat",
                           "aneforge",
                           "anemoi",
@@ -57069,7 +57185,9 @@
                           "bboxmaskpose",
                           "ben2",
                           "bertopic",
+                          "bi-jros",
                           "big_vision",
+                          "bihaba-serve",
                           "bionemo",
                           "birder",
                           "birefnet",
@@ -57119,6 +57237,7 @@
                           "drinkme",
                           "dudz-kestrel",
                           "duo-world-model",
+                          "duolm",
                           "easydetect",
                           "edsnlp",
                           "egohand",
@@ -57129,6 +57248,7 @@
                           "erallm",
                           "espnet",
                           "eupe",
+                          "euphon-vad-r",
                           "f2edit",
                           "fahr-face",
                           "fairseq",
@@ -57153,9 +57273,11 @@
                           "glyd",
                           "glyph-byt5",
                           "granite-library",
+                          "greek-ocr-toolkit",
                           "grok",
                           "habibi-tts",
                           "hallo",
+                          "hatchfinder",
                           "minimax-h3",
                           "mect",
                           "hermes",
@@ -57257,6 +57379,7 @@
                           "opencomplex2",
                           "opendde",
                           "opendecision",
+                          "openocrv2",
                           "openpeerllm",
                           "open-sora",
                           "outetts",
@@ -57269,6 +57392,7 @@
                           "piper",
                           "pixeldense",
                           "pocket-tts",
+                          "pokka",
                           "pqgan",
                           "protomotions",
                           "pruna-ai",
@@ -57281,6 +57405,7 @@
                           "quantumpeer",
                           "qwen3_tts",
                           "radiance",
+                          "recoverjev",
                           "recurrentgemma",
                           "redefiner",
                           "relik",
@@ -57570,7 +57695,9 @@
                     ]
                   },
                   "repoName": {
-                    "type": "string"
+                    "type": "string",
+                    "maxLength": 200,
+                    "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                   },
                   "repoType": {
                     "anyOf": [
@@ -58224,6 +58351,7 @@
                     "akeratos",
                     "alkove",
                     "allennlp",
+                    "alphanovo",
                     "amafloat",
                     "aneforge",
                     "anemoi",
@@ -58240,7 +58368,9 @@
                     "bboxmaskpose",
                     "ben2",
                     "bertopic",
+                    "bi-jros",
                     "big_vision",
+                    "bihaba-serve",
                     "bionemo",
                     "birder",
                     "birefnet",
@@ -58290,6 +58420,7 @@
                     "drinkme",
                     "dudz-kestrel",
                     "duo-world-model",
+                    "duolm",
                     "easydetect",
                     "edsnlp",
                     "egohand",
@@ -58300,6 +58431,7 @@
                     "erallm",
                     "espnet",
                     "eupe",
+                    "euphon-vad-r",
                     "f2edit",
                     "fahr-face",
                     "fairseq",
@@ -58324,9 +58456,11 @@
                     "glyd",
                     "glyph-byt5",
                     "granite-library",
+                    "greek-ocr-toolkit",
                     "grok",
                     "habibi-tts",
                     "hallo",
+                    "hatchfinder",
                     "minimax-h3",
                     "mect",
                     "hermes",
@@ -58428,6 +58562,7 @@
                     "opencomplex2",
                     "opendde",
                     "opendecision",
+                    "openocrv2",
                     "openpeerllm",
                     "open-sora",
                     "outetts",
@@ -58440,6 +58575,7 @@
                     "piper",
                     "pixeldense",
                     "pocket-tts",
+                    "pokka",
                     "pqgan",
                     "protomotions",
                     "pruna-ai",
@@ -58452,6 +58588,7 @@
                     "quantumpeer",
                     "qwen3_tts",
                     "radiance",
+                    "recoverjev",
                     "recurrentgemma",
                     "redefiner",
                     "relik",
@@ -58781,7 +58918,9 @@
             "name": "repoName",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "maxLength": 200,
+              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
             },
             "required": false
           },
@@ -59524,9 +59663,10 @@
                   "visibility": {
                     "type": "string",
                     "enum": [
-                      "private",
                       "public",
-                      "protected"
+                      "private",
+                      "protected",
+                      "protected-listed"
                     ]
                   },
                   "resourceGroupId": {
@@ -59654,6 +59794,8 @@
                         },
                         "source": {
                           "type": "string",
+                          "maxLength": 200,
+                          "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                           "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                         },
                         "mountPath": {
@@ -59971,12 +60113,13 @@
                         ]
                       },
                       "visibility": {
-                        "description": "Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private.",
+                        "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private.",
                         "type": "string",
                         "enum": [
-                          "private",
                           "public",
-                          "protected"
+                          "private",
+                          "protected",
+                          "protected-listed"
                         ]
                       },
                       "resourceGroupId": {
@@ -60164,12 +60307,13 @@
                         ]
                       },
                       "visibility": {
-                        "description": "Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private.",
+                        "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private.",
                         "type": "string",
                         "enum": [
-                          "private",
                           "public",
-                          "protected"
+                          "private",
+                          "protected",
+                          "protected-listed"
                         ]
                       },
                       "resourceGroupId": {
@@ -60357,12 +60501,13 @@
                         ]
                       },
                       "visibility": {
-                        "description": "Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private.",
+                        "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private.",
                         "type": "string",
                         "enum": [
-                          "private",
                           "public",
-                          "protected"
+                          "private",
+                          "protected",
+                          "protected-listed"
                         ]
                       },
                       "resourceGroupId": {
@@ -60550,12 +60695,13 @@
                         ]
                       },
                       "visibility": {
-                        "description": "Repository visibility. `protected` is only supported for Spaces. Cannot be specified along with private.",
+                        "description": "Repository visibility. `protected` (unlisted) and `protected-listed` (listed like public) are only supported for Spaces. Cannot be specified along with private.",
                         "type": "string",
                         "enum": [
-                          "private",
                           "public",
-                          "protected"
+                          "private",
+                          "protected",
+                          "protected-listed"
                         ]
                       },
                       "resourceGroupId": {
@@ -60719,6 +60865,8 @@
                             },
                             "source": {
                               "type": "string",
+                              "maxLength": 200,
+                              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                               "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                             },
                             "mountPath": {
@@ -63984,6 +64132,8 @@
                         },
                         "source": {
                           "type": "string",
+                          "maxLength": 200,
+                          "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                           "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                         },
                         "mountPath": {
@@ -65655,10 +65805,14 @@
                             "properties": {
                               "name": {
                                 "type": "string"
+                              },
+                              "avatarUrl": {
+                                "type": "string"
                               }
                             },
                             "required": [
-                              "name"
+                              "name",
+                              "avatarUrl"
                             ],
                             "additionalProperties": false,
                             "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -66038,10 +66192,14 @@
                             "properties": {
                               "name": {
                                 "type": "string"
+                              },
+                              "avatarUrl": {
+                                "type": "string"
                               }
                             },
                             "required": [
-                              "name"
+                              "name",
+                              "avatarUrl"
                             ],
                             "additionalProperties": false,
                             "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -70807,10 +70965,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -71133,10 +71295,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -71899,10 +72065,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -72106,7 +72276,8 @@
                                 "enum": [
                                   "public",
                                   "private",
-                                  "protected"
+                                  "protected",
+                                  "protected-listed"
                                 ]
                               },
                               "type": {
@@ -73468,10 +73639,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -73794,10 +73969,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -74560,10 +74739,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -74767,7 +74950,8 @@
                                     "enum": [
                                       "public",
                                       "private",
-                                      "protected"
+                                      "protected",
+                                      "protected-listed"
                                     ]
                                   },
                                   "type": {
@@ -76000,10 +76184,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -76326,10 +76514,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -77092,10 +77284,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -77299,7 +77495,8 @@
                                 "enum": [
                                   "public",
                                   "private",
-                                  "protected"
+                                  "protected",
+                                  "protected-listed"
                                 ]
                               },
                               "type": {
@@ -78653,10 +78850,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -78979,10 +79180,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -79745,10 +79950,14 @@
                                     "properties": {
                                       "name": {
                                         "type": "string"
+                                      },
+                                      "avatarUrl": {
+                                        "type": "string"
                                       }
                                     },
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "avatarUrl"
                                     ],
                                     "additionalProperties": false,
                                     "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -79952,7 +80161,8 @@
                                     "enum": [
                                       "public",
                                       "private",
-                                      "protected"
+                                      "protected",
+                                      "protected-listed"
                                     ]
                                   },
                                   "type": {
@@ -81212,10 +81422,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -81538,10 +81752,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -82304,10 +82522,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -82511,7 +82733,8 @@
                                 "enum": [
                                   "public",
                                   "private",
-                                  "protected"
+                                  "protected",
+                                  "protected-listed"
                                 ]
                               },
                               "type": {
@@ -83748,10 +83971,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -84074,10 +84301,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -84840,10 +85071,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -85047,7 +85282,8 @@
                                 "enum": [
                                   "public",
                                   "private",
-                                  "protected"
+                                  "protected",
+                                  "protected-listed"
                                 ]
                               },
                               "type": {
@@ -86671,10 +86907,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -86997,10 +87237,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -87763,10 +88007,14 @@
                                 "properties": {
                                   "name": {
                                     "type": "string"
+                                  },
+                                  "avatarUrl": {
+                                    "type": "string"
                                   }
                                 },
                                 "required": [
-                                  "name"
+                                  "name",
+                                  "avatarUrl"
                                 ],
                                 "additionalProperties": false,
                                 "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -87970,7 +88218,8 @@
                                 "enum": [
                                   "public",
                                   "private",
-                                  "protected"
+                                  "protected",
+                                  "protected-listed"
                                 ]
                               },
                               "type": {
@@ -89157,10 +89406,14 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "avatarUrl": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
-                                        "name"
+                                        "name",
+                                        "avatarUrl"
                                       ],
                                       "additionalProperties": false,
                                       "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -89483,10 +89736,14 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "avatarUrl": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
-                                        "name"
+                                        "name",
+                                        "avatarUrl"
                                       ],
                                       "additionalProperties": false,
                                       "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -90249,10 +90506,14 @@
                                       "properties": {
                                         "name": {
                                           "type": "string"
+                                        },
+                                        "avatarUrl": {
+                                          "type": "string"
                                         }
                                       },
                                       "required": [
-                                        "name"
+                                        "name",
+                                        "avatarUrl"
                                       ],
                                       "additionalProperties": false,
                                       "description": "The agent that created the repository, while the repository remains under the agent's owner"
@@ -90456,7 +90717,8 @@
                                       "enum": [
                                         "public",
                                         "private",
-                                        "protected"
+                                        "protected",
+                                        "protected-listed"
                                       ]
                                     },
                                     "type": {
@@ -94940,11 +95202,22 @@
                       "spaceId": {
                         "allOf": [
                           {
-                            "type": "string"
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200,
+                                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                              },
+                              {
+                                "type": "string",
+                                "const": ""
+                              }
+                            ]
                           },
                           {
                             "type": "string",
-                            "minLength": 1
+                            "maxLength": 200,
+                            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                           }
                         ]
                       },
@@ -95089,6 +95362,8 @@
                             },
                             "source": {
                               "type": "string",
+                              "maxLength": 200,
+                              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                               "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                             },
                             "mountPath": {
@@ -95197,7 +95472,17 @@
                     "type": "object",
                     "properties": {
                       "spaceId": {
-                        "type": "string"
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 200,
+                            "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                          },
+                          {
+                            "type": "string",
+                            "const": ""
+                          }
+                        ]
                       },
                       "dockerImage": {
                         "allOf": [
@@ -95348,6 +95633,8 @@
                             },
                             "source": {
                               "type": "string",
+                              "maxLength": 200,
+                              "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                               "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                             },
                             "mountPath": {
@@ -98823,11 +99110,22 @@
                           "spaceId": {
                             "allOf": [
                               {
-                                "type": "string"
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "maxLength": 200,
+                                    "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "const": ""
+                                  }
+                                ]
                               },
                               {
                                 "type": "string",
-                                "minLength": 1
+                                "maxLength": 200,
+                                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                               }
                             ]
                           },
@@ -98972,6 +99270,8 @@
                                 },
                                 "source": {
                                   "type": "string",
+                                  "maxLength": 200,
+                                  "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                                   "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                                 },
                                 "mountPath": {
@@ -99080,7 +99380,17 @@
                         "type": "object",
                         "properties": {
                           "spaceId": {
-                            "type": "string"
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "maxLength": 200,
+                                "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
+                              },
+                              {
+                                "type": "string",
+                                "const": ""
+                              }
+                            ]
                           },
                           "dockerImage": {
                             "allOf": [
@@ -99231,6 +99541,8 @@
                                 },
                                 "source": {
                                   "type": "string",
+                                  "maxLength": 200,
+                                  "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$",
                                   "description": "Source identifier, e.g. 'username/my-bucket' or 'username/my-model'"
                                 },
                                 "mountPath": {
@@ -105411,7 +105723,8 @@
                       },
                       "hfModel": {
                         "type": "string",
-                        "maxLength": 96
+                        "maxLength": 200,
+                        "pattern": "^(?!.*\\.\\.)[\\w](?:[\\w.-]*[\\w])?(?:\\/[\\w](?:[\\w.-]*[\\w])?)?$"
                       },
                       "providerModel": {
                         "type": "string",
