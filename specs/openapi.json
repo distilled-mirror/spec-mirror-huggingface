@@ -20773,7 +20773,7 @@
                         },
                         "name": {
                           "type": "string",
-                          "description": "Full name of the agent"
+                          "description": "Username of the agent"
                         },
                         "preferred_username": {
                           "type": "string",
@@ -21035,7 +21035,7 @@
                         },
                         "name": {
                           "type": "string",
-                          "description": "Full name of the agent"
+                          "description": "Username of the agent"
                         },
                         "preferred_username": {
                           "type": "string",
@@ -21376,16 +21376,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -21504,16 +21500,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -22088,16 +22080,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -22216,16 +22204,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -22969,16 +22953,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -23097,16 +23077,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -23689,16 +23665,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -23817,16 +23789,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -25211,14 +25179,10 @@
                               "properties": {
                                 "name": {
                                   "type": "string"
-                                },
-                                "fullname": {
-                                  "type": "string"
                                 }
                               },
                               "required": [
-                                "name",
-                                "fullname"
+                                "name"
                               ],
                               "additionalProperties": false
                             }
@@ -25649,7 +25613,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-30T16:49:10.399Z",
+              "default": "2026-12-31T22:50:14.721Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25754,7 +25718,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-30T16:49:10.400Z",
+              "default": "2026-12-31T22:50:14.721Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -25881,7 +25845,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-30T16:49:10.400Z",
+              "default": "2026-12-31T22:50:14.722Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -26328,7 +26292,7 @@
             "name": "endDate",
             "in": "query",
             "schema": {
-              "default": "2026-12-30T16:49:10.400Z",
+              "default": "2026-12-31T22:50:14.721Z",
               "type": "string",
               "format": "date-time",
               "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
@@ -41306,16 +41270,12 @@
                               "name": {
                                 "type": "string"
                               },
-                              "fullname": {
-                                "type": "string"
-                              },
                               "avatarUrl": {
                                 "type": "string"
                               }
                             },
                             "required": [
                               "name",
-                              "fullname",
                               "avatarUrl"
                             ],
                             "additionalProperties": false
@@ -41884,16 +41844,12 @@
                             "name": {
                               "type": "string"
                             },
-                            "fullname": {
-                              "type": "string"
-                            },
                             "avatarUrl": {
                               "type": "string"
                             }
                           },
                           "required": [
                             "name",
-                            "fullname",
                             "avatarUrl"
                           ],
                           "additionalProperties": false
@@ -42042,16 +41998,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -42170,16 +42122,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -42697,16 +42645,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -42825,16 +42769,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -43057,16 +42997,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -43185,16 +43121,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -43412,16 +43344,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -43540,16 +43468,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -43767,16 +43691,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -43895,16 +43815,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -44118,16 +44034,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -44246,16 +44158,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -44469,16 +44377,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -44597,16 +44501,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -44820,16 +44720,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -44948,16 +44844,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -45164,16 +45056,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -45292,16 +45180,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -45690,16 +45574,12 @@
                             "name": {
                               "type": "string"
                             },
-                            "fullname": {
-                              "type": "string"
-                            },
                             "avatarUrl": {
                               "type": "string"
                             }
                           },
                           "required": [
                             "name",
-                            "fullname",
                             "avatarUrl"
                           ],
                           "additionalProperties": false
@@ -45848,16 +45728,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -45976,16 +45852,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -46503,16 +46375,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -46631,16 +46499,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -46863,16 +46727,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -46991,16 +46851,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -47218,16 +47074,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -47346,16 +47198,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -47573,16 +47421,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -47701,16 +47545,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -47924,16 +47764,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -48052,16 +47888,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -48275,16 +48107,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -48403,16 +48231,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -48626,16 +48450,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -48754,16 +48574,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -48970,16 +48786,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -49098,16 +48910,12 @@
                                               "name": {
                                                 "type": "string"
                                               },
-                                              "fullname": {
-                                                "type": "string"
-                                              },
                                               "avatarUrl": {
                                                 "type": "string"
                                               }
                                             },
                                             "required": [
                                               "name",
-                                              "fullname",
                                               "avatarUrl"
                                             ],
                                             "additionalProperties": false
@@ -49524,16 +49332,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -49652,16 +49456,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -50272,16 +50072,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -50400,16 +50196,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -50720,16 +50512,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -50848,16 +50636,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -56298,7 +56082,9 @@
                   "enum": [
                     "aadya-neural",
                     "acestep",
+                    "ada-speech",
                     "adapter-transformers",
+                    "aether-lib",
                     "akeratos",
                     "alkove",
                     "allennlp",
@@ -56345,6 +56131,7 @@
                     "cloud-agents",
                     "collectorvision",
                     "colipri",
+                    "continuonet",
                     "cooperscene",
                     "cosyvoice",
                     "cotracker",
@@ -56373,6 +56160,7 @@
                     "duo-world-model",
                     "duolm",
                     "easydetect",
+                    "eddy3d",
                     "edsnlp",
                     "egohand",
                     "elm",
@@ -56395,7 +56183,9 @@
                     "flextab",
                     "flide",
                     "fme",
+                    "foundationflow",
                     "fse",
+                    "funasr",
                     "gapiring",
                     "gaussianformer",
                     "gemma.cpp",
@@ -56412,6 +56202,7 @@
                     "habibi-tts",
                     "hallo",
                     "hatchfinder",
+                    "hdlab-lightning",
                     "minimax-h3",
                     "mect",
                     "hermes",
@@ -56425,6 +56216,7 @@
                     "hunyuanworld-voyager",
                     "hy-worldplay",
                     "hy-world-2",
+                    "hyperflare",
                     "image-matching-models",
                     "imrnns",
                     "imstoucan",
@@ -56449,6 +56241,7 @@
                     "lyra-2.0",
                     "lagernvs",
                     "laya",
+                    "lemon-pi",
                     "ltx",
                     "lightning-ir",
                     "liteparse",
@@ -56466,6 +56259,7 @@
                     "mini-omni2",
                     "mindspore",
                     "magi-1",
+                    "magi-2",
                     "magenta-realtime",
                     "magenta-realtime-2",
                     "magenta-realtime-3",
@@ -56516,7 +56310,9 @@
                     "openocrv2",
                     "openpeerllm",
                     "open-sora",
+                    "openwakeword",
                     "outetts",
+                    "p-run",
                     "paddlenlp",
                     "PaddleOCR",
                     "peft",
@@ -56537,6 +56333,7 @@
                     "pythae",
                     "quantum-morph-laboratory",
                     "quantumpeer",
+                    "quench",
                     "qwen3_tts",
                     "radiance",
                     "recoverjev",
@@ -56590,9 +56387,11 @@
                     "songbloom",
                     "stable-baselines3",
                     "stanza",
+                    "stem-fission",
                     "strands-decider",
                     "subcut",
                     "supertonic",
+                    "surghorizon",
                     "svdtrunc",
                     "swarmformer",
                     "synthefy-migas",
@@ -56607,10 +56406,13 @@
                     "timesfm",
                     "timee-ts",
                     "timm",
+                    "tinyaccent",
+                    "tinyasr",
                     "tirex",
                     "tirex-2",
                     "torchgeo",
                     "torch-pointcloud",
+                    "tqllm",
                     "transformers",
                     "transformers.js",
                     "trellis",
@@ -57164,7 +56966,9 @@
                         "enum": [
                           "aadya-neural",
                           "acestep",
+                          "ada-speech",
                           "adapter-transformers",
+                          "aether-lib",
                           "akeratos",
                           "alkove",
                           "allennlp",
@@ -57211,6 +57015,7 @@
                           "cloud-agents",
                           "collectorvision",
                           "colipri",
+                          "continuonet",
                           "cooperscene",
                           "cosyvoice",
                           "cotracker",
@@ -57239,6 +57044,7 @@
                           "duo-world-model",
                           "duolm",
                           "easydetect",
+                          "eddy3d",
                           "edsnlp",
                           "egohand",
                           "elm",
@@ -57261,7 +57067,9 @@
                           "flextab",
                           "flide",
                           "fme",
+                          "foundationflow",
                           "fse",
+                          "funasr",
                           "gapiring",
                           "gaussianformer",
                           "gemma.cpp",
@@ -57278,6 +57086,7 @@
                           "habibi-tts",
                           "hallo",
                           "hatchfinder",
+                          "hdlab-lightning",
                           "minimax-h3",
                           "mect",
                           "hermes",
@@ -57291,6 +57100,7 @@
                           "hunyuanworld-voyager",
                           "hy-worldplay",
                           "hy-world-2",
+                          "hyperflare",
                           "image-matching-models",
                           "imrnns",
                           "imstoucan",
@@ -57315,6 +57125,7 @@
                           "lyra-2.0",
                           "lagernvs",
                           "laya",
+                          "lemon-pi",
                           "ltx",
                           "lightning-ir",
                           "liteparse",
@@ -57332,6 +57143,7 @@
                           "mini-omni2",
                           "mindspore",
                           "magi-1",
+                          "magi-2",
                           "magenta-realtime",
                           "magenta-realtime-2",
                           "magenta-realtime-3",
@@ -57382,7 +57194,9 @@
                           "openocrv2",
                           "openpeerllm",
                           "open-sora",
+                          "openwakeword",
                           "outetts",
+                          "p-run",
                           "paddlenlp",
                           "PaddleOCR",
                           "peft",
@@ -57403,6 +57217,7 @@
                           "pythae",
                           "quantum-morph-laboratory",
                           "quantumpeer",
+                          "quench",
                           "qwen3_tts",
                           "radiance",
                           "recoverjev",
@@ -57456,9 +57271,11 @@
                           "songbloom",
                           "stable-baselines3",
                           "stanza",
+                          "stem-fission",
                           "strands-decider",
                           "subcut",
                           "supertonic",
+                          "surghorizon",
                           "svdtrunc",
                           "swarmformer",
                           "synthefy-migas",
@@ -57473,10 +57290,13 @@
                           "timesfm",
                           "timee-ts",
                           "timm",
+                          "tinyaccent",
+                          "tinyasr",
                           "tirex",
                           "tirex-2",
                           "torchgeo",
                           "torch-pointcloud",
+                          "tqllm",
                           "transformers",
                           "transformers.js",
                           "trellis",
@@ -58347,7 +58167,9 @@
                   "enum": [
                     "aadya-neural",
                     "acestep",
+                    "ada-speech",
                     "adapter-transformers",
+                    "aether-lib",
                     "akeratos",
                     "alkove",
                     "allennlp",
@@ -58394,6 +58216,7 @@
                     "cloud-agents",
                     "collectorvision",
                     "colipri",
+                    "continuonet",
                     "cooperscene",
                     "cosyvoice",
                     "cotracker",
@@ -58422,6 +58245,7 @@
                     "duo-world-model",
                     "duolm",
                     "easydetect",
+                    "eddy3d",
                     "edsnlp",
                     "egohand",
                     "elm",
@@ -58444,7 +58268,9 @@
                     "flextab",
                     "flide",
                     "fme",
+                    "foundationflow",
                     "fse",
+                    "funasr",
                     "gapiring",
                     "gaussianformer",
                     "gemma.cpp",
@@ -58461,6 +58287,7 @@
                     "habibi-tts",
                     "hallo",
                     "hatchfinder",
+                    "hdlab-lightning",
                     "minimax-h3",
                     "mect",
                     "hermes",
@@ -58474,6 +58301,7 @@
                     "hunyuanworld-voyager",
                     "hy-worldplay",
                     "hy-world-2",
+                    "hyperflare",
                     "image-matching-models",
                     "imrnns",
                     "imstoucan",
@@ -58498,6 +58326,7 @@
                     "lyra-2.0",
                     "lagernvs",
                     "laya",
+                    "lemon-pi",
                     "ltx",
                     "lightning-ir",
                     "liteparse",
@@ -58515,6 +58344,7 @@
                     "mini-omni2",
                     "mindspore",
                     "magi-1",
+                    "magi-2",
                     "magenta-realtime",
                     "magenta-realtime-2",
                     "magenta-realtime-3",
@@ -58565,7 +58395,9 @@
                     "openocrv2",
                     "openpeerllm",
                     "open-sora",
+                    "openwakeword",
                     "outetts",
+                    "p-run",
                     "paddlenlp",
                     "PaddleOCR",
                     "peft",
@@ -58586,6 +58418,7 @@
                     "pythae",
                     "quantum-morph-laboratory",
                     "quantumpeer",
+                    "quench",
                     "qwen3_tts",
                     "radiance",
                     "recoverjev",
@@ -58639,9 +58472,11 @@
                     "songbloom",
                     "stable-baselines3",
                     "stanza",
+                    "stem-fission",
                     "strands-decider",
                     "subcut",
                     "supertonic",
+                    "surghorizon",
                     "svdtrunc",
                     "swarmformer",
                     "synthefy-migas",
@@ -58656,10 +58491,13 @@
                     "timesfm",
                     "timee-ts",
                     "timm",
+                    "tinyaccent",
+                    "tinyasr",
                     "tirex",
                     "tirex-2",
                     "torchgeo",
                     "torch-pointcloud",
+                    "tqllm",
                     "transformers",
                     "transformers.js",
                     "trellis",
@@ -66338,16 +66176,12 @@
                                       "name": {
                                         "type": "string"
                                       },
-                                      "fullname": {
-                                        "type": "string"
-                                      },
                                       "avatarUrl": {
                                         "type": "string"
                                       }
                                     },
                                     "required": [
                                       "name",
-                                      "fullname",
                                       "avatarUrl"
                                     ],
                                     "additionalProperties": false
@@ -66466,16 +66300,12 @@
                                       "name": {
                                         "type": "string"
                                       },
-                                      "fullname": {
-                                        "type": "string"
-                                      },
                                       "avatarUrl": {
                                         "type": "string"
                                       }
                                     },
                                     "required": [
                                       "name",
-                                      "fullname",
                                       "avatarUrl"
                                     ],
                                     "additionalProperties": false
@@ -67089,16 +66919,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -67217,16 +67043,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -67801,16 +67623,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -67929,16 +67747,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -68846,16 +68660,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -68974,16 +68784,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -69566,16 +69372,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
@@ -69694,16 +69496,12 @@
                                     "name": {
                                       "type": "string"
                                     },
-                                    "fullname": {
-                                      "type": "string"
-                                    },
                                     "avatarUrl": {
                                       "type": "string"
                                     }
                                   },
                                   "required": [
                                     "name",
-                                    "fullname",
                                     "avatarUrl"
                                   ],
                                   "additionalProperties": false
